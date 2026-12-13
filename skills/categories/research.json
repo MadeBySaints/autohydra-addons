@@ -1,0 +1,38 @@
+{
+  "id": "research",
+  "name": "Research",
+  "icon": "🔎",
+  "blurb": "Read-only bundles: look at the work and report, change nothing.",
+  "skills": [
+    {
+      "id": "read-only-analyst",
+      "name": "Read-only analyst",
+      "category": "Research",
+      "blurb": "Reads files, runs, tasks and the studio log; writes nothing.",
+      "summary": "Looks without touching: lists and reads workspace files, reads one of this agent's own runs, the studio's task cards and the permanent run log. No write, no shell, no delivery.",
+      "tools": [
+        "list_files",
+        "read_file",
+        "read_run",
+        "read_tasks",
+        "read_studio_log"
+      ],
+      "tags": ["read-only", "audit", "research"]
+    },
+    {
+      "id": "status-brief",
+      "name": "Status brief",
+      "category": "Research",
+      "blurb": "Reads recent work and sends you one short Telegram note.",
+      "summary": "A scheduled watcher: reads a run, the task cards and the studio log, checks its own token spend, then reports by Telegram. It cannot change a file or start work.",
+      "tools": [
+        "read_run",
+        "read_tasks",
+        "read_studio_log",
+        "budget",
+        "notify"
+      ],
+      "tags": ["read-only", "notify", "monitoring"]
+    }
+  ]
+}

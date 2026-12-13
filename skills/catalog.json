@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "updated": "2026-12-13",
+  "count": 4,
+  "categories": [
+    {
+      "id": "research",
+      "name": "Research",
+      "icon": "🔎",
+      "blurb": "Read-only bundles: look at the work and report, change nothing.",
+      "file": "categories/research.json",
+      "count": 2
+    },
+    {
+      "id": "engineering",
+      "name": "Engineering",
+      "icon": "🛠️",
+      "blurb": "Bundles for one careful edit, and for a database answer.",
+      "file": "categories/engineering.json",
+      "count": 2
+    }
+  ]
+}
