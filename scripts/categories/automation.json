@@ -1,0 +1,30 @@
+{
+  "id": "automation",
+  "name": "Automation",
+  "icon": "⚙️",
+  "blurb": "Small, scope-gated automations an agent can call as a tool.",
+  "scripts": [
+    {
+      "id": "list-todo-comments",
+      "name": "List TODO comments",
+      "category": "Automation",
+      "summary": "Scans the workspace for TODO/FIXME comments and returns them as structured JSON.",
+      "doc": "Walks every text file under the workspace root (skipping `.git`, `node_modules`, `dist` and binary files) and collects every line containing `TODO`, `FIXME` or `XXX`, case-insensitive.\n\n**Args** (passed via the JSON args file):\n- `root` (string, optional) — subfolder to scan, relative to the workspace root. Defaults to `.`.\n- `maxResults` (number, optional) — stop after this many matches. Defaults to `500`.\n\n**Returns** (stdout, JSON): `{ \"matches\": [ { \"file\": \"src/app.js\", \"line\": 42, \"text\": \"// TODO: handle retry\" }, ... ], \"truncated\": false }`.\n\n**Example args file:**\n```json\n{ \"root\": \"src\", \"maxResults\": 200 }\n```\n\nCall this instead of reading files directly when the only thing needed is the list of outstanding markers — it keeps a large tree out of the agent's own context. Read-only; safe to run repeatedly.",
+      "runtime": "node",
+      "scopes": { "machine": false, "workspace": true, "vm": false },
+      "tags": ["workspace", "todo", "search"],
+      "code": "import fs from 'node:fs';\nimport path from 'node:path';\n\nconst args = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));\nconst root = path.resolve(args.root || '.');\nconst maxResults = Number(args.maxResults) > 0 ? Number(args.maxResults) : 500;\nconst SKIP = new Set(['.git', 'node_modules', 'dist', 'build']);\nconst pattern = /\\b(TODO|FIXME|XXX)\\b/i;\nconst matches = [];\n\nconst walk = (dir) => {\n  if (matches.length >= maxResults) return;\n  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {\n    if (SKIP.has(entry.name)) continue;\n    const full = path.join(dir, entry.name);\n    if (entry.isDirectory()) { walk(full); continue; }\n    if (matches.length >= maxResults) return;\n    let text;\n    try { text = fs.readFileSync(full, 'utf8'); } catch { continue; }\n    if (text.includes('\\u0000')) continue;\n    const lines = text.split('\\n');\n    for (let i = 0; i < lines.length; i += 1) {\n      if (pattern.test(lines[i])) {\n        matches.push({ file: path.relative(root, full), line: i + 1, text: lines[i].trim() });\n        if (matches.length >= maxResults) break;\n      }\n    }\n  }\n};\n\nwalk(root);\nconsole.log(JSON.stringify({ matches, truncated: matches.length >= maxResults }, null, 2));\n"
+    },
+    {
+      "id": "find-large-files",
+      "name": "Find large files",
+      "category": "Automation",
+      "summary": "Lists every file in the workspace over a size threshold, largest first.",
+      "doc": "Walks the workspace root (skipping `.git` and `node_modules`) and reports every file at or above a byte threshold, sorted largest first. Useful for spotting an accidentally-committed build artifact, a stray database dump, or anything that shouldn't be in version control before it becomes a problem.\n\n**Args:**\n- `root` (string, optional) — subfolder to scan, relative to the workspace root. Defaults to `.`.\n- `minBytes` (number, optional) — only report files at or above this size. Defaults to `1048576` (1 MB).\n- `maxResults` (number, optional) — stop after this many matches. Defaults to `200`.\n\n**Returns** (stdout, JSON): `{ \"files\": [ { \"path\": \"server/boardhydra.exe\", \"bytes\": 10485760 }, ... ], \"truncated\": false }`.\n\n**Example args file:**\n```json\n{ \"minBytes\": 5000000 }\n```\n\nRead-only; never deletes or moves anything — it only reports.",
+      "runtime": "node",
+      "scopes": { "machine": false, "workspace": true, "vm": false },
+      "tags": ["workspace", "cleanup", "disk-usage"],
+      "code": "import fs from 'node:fs';\nimport path from 'node:path';\n\nconst args = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));\nconst root = path.resolve(args.root || '.');\nconst minBytes = Number(args.minBytes) > 0 ? Number(args.minBytes) : 1048576;\nconst maxResults = Number(args.maxResults) > 0 ? Number(args.maxResults) : 200;\nconst SKIP = new Set(['.git', 'node_modules']);\nconst found = [];\n\nconst walk = (dir) => {\n  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {\n    if (SKIP.has(entry.name)) continue;\n    const full = path.join(dir, entry.name);\n    if (entry.isDirectory()) { walk(full); continue; }\n    let stat;\n    try { stat = fs.statSync(full); } catch { continue; }\n    if (stat.size >= minBytes) found.push({ path: path.relative(root, full), bytes: stat.size });\n  }\n};\n\nwalk(root);\nfound.sort((a, b) => b.bytes - a.bytes);\nconst truncated = found.length > maxResults;\nconsole.log(JSON.stringify({ files: found.slice(0, maxResults), truncated }, null, 2));\n"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "operations-admin",
+  "name": "Operations & Admin",
+  "icon": "🗂",
+  "blurb": "Front-office, scheduling and day-to-day admin coverage.",
+  "prefabs": [
+    {
+      "id": "front-office-support",
+      "name": "Front Office Support",
+      "category": "Operations & Admin",
+      "summary": "An inbox-and-calendar front office: one crew to triage mail and keep a schedule straight.",
+      "doc": "For someone whose inbox and calendar need a steady hand but who doesn't want a whole department for it. Applying this creates one studio with one department (Admin) and one crew holding an inbox organizer and an executive assistant. The inbox organizer sorts and flags incoming mail; the executive assistant handles scheduling, follow-ups and the day-to-day admin work around it. A good first prefab for anyone starting with front-office automation before building out anything bigger.",
+      "tags": ["admin", "inbox", "scheduling", "small-team"],
+      "office": {
+        "name": "Front Office",
+        "accent": "slate",
+        "studios": [
+          {
+            "name": "Admin Studio",
+            "departments": [
+              {
+                "name": "Admin",
+                "crews": [
+                  {
+                    "name": "Front desk crew",
+                    "agents": [
+                      { "profileId": "inbox-organizer", "count": 1 },
+                      { "profileId": "executive-assistant", "count": 1 }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

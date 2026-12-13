@@ -1,0 +1,41 @@
+{
+  "id": "text-processing",
+  "name": "Text Processing",
+  "icon": "📝",
+  "blurb": "Small, focused edits and reports on one text or data file at a time.",
+  "scripts": [
+    {
+      "id": "dedupe-lines",
+      "name": "Dedupe lines",
+      "category": "Text Processing",
+      "summary": "Removes duplicate lines from a text file in place, keeping the first occurrence and the original order.",
+      "doc": "Reads a plain-text file, drops every line that already appeared earlier in the file (exact match after trimming trailing whitespace), and writes the result back safely via a temp file plus rename. Blank lines are deduped like any other line unless `keepBlank` is set.\n\n**Args:**\n- `file` (string, **required**) — path to the file, relative to the workspace root.\n- `keepBlank` (boolean, optional) — if `true`, blank lines are never removed even if repeated. Defaults to `false`.\n\n**Returns** (stdout, JSON): `{ \"linesBefore\": 420, \"linesAfter\": 317, \"removed\": 103 }`.\n\n**Example args file:**\n```json\n{ \"file\": \"domain-list.txt\" }\n```\n\nWrites the file in place. Safe to run more than once — a file with no duplicates left is simply unchanged.",
+      "runtime": "node",
+      "scopes": { "machine": false, "workspace": true, "vm": false },
+      "tags": ["text", "dedupe", "cleanup"],
+      "code": "import fs from 'node:fs';\nimport path from 'node:path';\n\nconst args = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));\nif (!args.file) { process.stderr.write('dedupe-lines: \"file\" is required.\\n'); process.exit(1); }\nconst file = path.resolve(args.file);\nconst keepBlank = Boolean(args.keepBlank);\n\nconst raw = fs.readFileSync(file, 'utf8');\nconst lines = raw.split(/\\r?\\n/);\nconst seen = new Set();\nconst out = [];\nfor (const line of lines) {\n  const key = line.replace(/\\s+$/, '');\n  if (keepBlank && key === '') { out.push(line); continue; }\n  if (seen.has(key)) continue;\n  seen.add(key);\n  out.push(line);\n}\n\nconst tmp = file + '.tmp';\nfs.writeFileSync(tmp, out.join('\\n'), 'utf8');\nfs.renameSync(tmp, file);\nconsole.log(JSON.stringify({ linesBefore: lines.length, linesAfter: out.length, removed: lines.length - out.length }, null, 2));\n"
+    },
+    {
+      "id": "json-pretty",
+      "name": "Pretty-print JSON",
+      "category": "Text Processing",
+      "summary": "Reformats a JSON file to 2-space indentation in place, or reports the exact parse error.",
+      "doc": "Reads a JSON file, parses it, and if it parses cleanly rewrites it pretty-printed (2-space indent, trailing newline) via a temp file plus rename. If it does NOT parse, the file is left untouched and the parse error (with its position) is reported instead — useful for catching a syntax error in a config or catalog file before it breaks something downstream.\n\n**Args:**\n- `file` (string, **required**) — path to the file, relative to the workspace root.\n\n**Returns** (stdout, JSON): on success, `{ \"ok\": true, \"bytesBefore\": 1024, \"bytesAfter\": 1180 }`; on a parse failure, `{ \"ok\": false, \"error\": \"Unexpected token } in JSON at position 42\" }` and the file is left exactly as it was.\n\n**Example args file:**\n```json\n{ \"file\": \"catalog.json\" }\n```",
+      "runtime": "node",
+      "scopes": { "machine": false, "workspace": true, "vm": false },
+      "tags": ["json", "format", "validate"],
+      "code": "import fs from 'node:fs';\nimport path from 'node:path';\n\nconst args = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));\nif (!args.file) { process.stderr.write('json-pretty: \"file\" is required.\\n'); process.exit(1); }\nconst file = path.resolve(args.file);\nconst raw = fs.readFileSync(file, 'utf8');\nconst bytesBefore = Buffer.byteLength(raw);\n\nlet parsed;\ntry {\n  parsed = JSON.parse(raw);\n} catch (err) {\n  console.log(JSON.stringify({ ok: false, error: err.message }, null, 2));\n  process.exit(0);\n}\n\nconst pretty = JSON.stringify(parsed, null, 2) + '\\n';\nconst tmp = file + '.tmp';\nfs.writeFileSync(tmp, pretty, 'utf8');\nfs.renameSync(tmp, file);\nconsole.log(JSON.stringify({ ok: true, bytesBefore, bytesAfter: Buffer.byteLength(pretty) }, null, 2));\n"
+    },
+    {
+      "id": "word-count",
+      "name": "Word count",
+      "category": "Text Processing",
+      "summary": "Counts words, characters and lines in a text file — the same numbers a word processor shows.",
+      "doc": "Reads a plain-text or Markdown file and reports its word count (whitespace-separated tokens), character count (excluding trailing newline), and line count. Useful for a writer checking a draft against a length target without opening it in another program.\n\n**Args:**\n- `file` (string, **required**) — path to the file, relative to the workspace root.\n\n**Returns** (stdout, JSON): `{ \"words\": 1432, \"characters\": 8190, \"lines\": 210 }`.\n\n**Example args file:**\n```json\n{ \"file\": \"book/chapter-1.md\" }\n```\n\nRead-only; never writes anything.",
+      "runtime": "node",
+      "scopes": { "machine": false, "workspace": true, "vm": false },
+      "tags": ["text", "writing", "count"],
+      "code": "import fs from 'node:fs';\nimport path from 'node:path';\n\nconst args = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));\nif (!args.file) { process.stderr.write('word-count: \"file\" is required.\\n'); process.exit(1); }\nconst file = path.resolve(args.file);\nconst raw = fs.readFileSync(file, 'utf8');\nconst words = (raw.match(/\\S+/g) || []).length;\nconst lines = raw.split(/\\r?\\n/).length;\nconst characters = raw.replace(/\\n$/, '').length;\nconsole.log(JSON.stringify({ words, characters, lines }, null, 2));\n"
+    }
+  ]
+}

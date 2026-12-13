@@ -1,0 +1,19 @@
+{
+  "id": "security",
+  "name": "Security",
+  "icon": "🔒",
+  "blurb": "Read-only checks that flag things worth a human's attention.",
+  "scripts": [
+    {
+      "id": "scan-for-secrets",
+      "name": "Scan for secrets",
+      "category": "Security",
+      "summary": "Heuristically flags text that looks like an API key, token or password left in a file.",
+      "doc": "Walks the workspace root (skipping `.git`, `node_modules`, `dist`, `build` and binary files) and flags any line matching common secret-shaped patterns: `sk-`/`pk-`/`AKIA` prefixes, a long base64-ish or hex run next to a word like `key`, `token`, `secret` or `password`, and a handful of well-known provider key shapes. This is a heuristic, not a guarantee — it can both miss real secrets and flag things that are not secrets (a long hash, a test fixture). Treat every hit as something to look at by hand, not as a confirmed leak.\n\n**Args:**\n- `root` (string, optional) — subfolder to scan, relative to the workspace root. Defaults to `.`.\n- `maxResults` (number, optional) — stop after this many matches. Defaults to `200`.\n\n**Returns** (stdout, JSON): `{ \"matches\": [ { \"file\": \".env.example\", \"line\": 3, \"pattern\": \"sk-\", \"excerpt\": \"OPENAI_API_KEY=sk-********\" } ], \"truncated\": false }`. The excerpt partially redacts the matched token itself, but the surrounding line is shown in full — treat the output as sensitive and avoid posting it somewhere public.\n\n**Example args file:**\n```json\n{ \"root\": \".\" }\n```\n\nRead-only; never writes, uploads or sends anything anywhere. Built for the same reason a project in this repository's own history needed it: finding a secret that was committed by accident, before someone else does.",
+      "runtime": "node",
+      "scopes": { "machine": false, "workspace": true, "vm": false },
+      "tags": ["security", "secrets", "audit"],
+      "code": "import fs from 'node:fs';\nimport path from 'node:path';\n\nconst args = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));\nconst root = path.resolve(args.root || '.');\nconst maxResults = Number(args.maxResults) > 0 ? Number(args.maxResults) : 200;\nconst SKIP = new Set(['.git', 'node_modules', 'dist', 'build']);\n\nconst PATTERNS = [\n  { name: 'sk-', re: /\\bsk-[A-Za-z0-9]{10,}/ },\n  { name: 'pk-', re: /\\bpk-[A-Za-z0-9]{10,}/ },\n  { name: 'aws-access-key', re: /\\bAKIA[0-9A-Z]{16}\\b/ },\n  { name: 'keyish-assignment', re: /\\b(api[_-]?key|secret|token|password|passwd)\\b\\s*[:=]\\s*[\"']?[A-Za-z0-9+/_\\-]{16,}[\"']?/i },\n];\n\nconst redact = (text) => text.replace(/[A-Za-z0-9+/_\\-]{6,}/g, (m) => (m.length > 10 ? m.slice(0, 4) + '…' + m.slice(-2) : m));\n\nconst matches = [];\nconst walk = (dir) => {\n  if (matches.length >= maxResults) return;\n  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {\n    if (SKIP.has(entry.name)) continue;\n    const full = path.join(dir, entry.name);\n    if (entry.isDirectory()) { walk(full); continue; }\n    if (matches.length >= maxResults) return;\n    let text;\n    try { text = fs.readFileSync(full, 'utf8'); } catch { continue; }\n    if (text.includes('\\u0000')) continue;\n    const lines = text.split('\\n');\n    for (let i = 0; i < lines.length; i += 1) {\n      for (const p of PATTERNS) {\n        if (p.re.test(lines[i])) {\n          matches.push({ file: path.relative(root, full), line: i + 1, pattern: p.name, excerpt: redact(lines[i].trim()).slice(0, 200) });\n          if (matches.length >= maxResults) break;\n        }\n      }\n      if (matches.length >= maxResults) break;\n    }\n  }\n};\n\nwalk(root);\nconsole.log(JSON.stringify({ matches, truncated: matches.length >= maxResults }, null, 2));\n"
+    }
+  ]
+}

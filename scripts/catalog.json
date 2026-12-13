@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "updated": "2026-12-13",
+  "count": 6,
+  "categories": [
+    {
+      "id": "automation",
+      "name": "Automation",
+      "icon": "⚙️",
+      "blurb": "Small, scope-gated automations an agent can call as a tool.",
+      "file": "categories/automation.json",
+      "count": 2
+    },
+    {
+      "id": "text-processing",
+      "name": "Text Processing",
+      "icon": "📝",
+      "blurb": "Small, focused edits and reports on one text or data file at a time.",
+      "file": "categories/text-processing.json",
+      "count": 3
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "icon": "🔒",
+      "blurb": "Read-only checks that flag things worth a human's attention.",
+      "file": "categories/security.json",
+      "count": 1
+    }
+  ]
+}

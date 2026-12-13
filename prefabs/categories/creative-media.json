@@ -1,0 +1,39 @@
+{
+  "id": "creative-media",
+  "name": "Creative & Media",
+  "icon": "🎨",
+  "blurb": "Audio, video and other creative production setups.",
+  "prefabs": [
+    {
+      "id": "audio-production-house",
+      "name": "Audio Production House",
+      "category": "Creative & Media",
+      "summary": "A small audio studio: one crew to mix and master, one to produce the music itself.",
+      "doc": "For a solo musician or small audio team that needs both sides of production covered: the technical mixing/mastering work and the creative music-production work. Applying this creates one studio with one department (Audio) and one crew holding a sound engineer and a music producer. Distinct from a video or social-content pipeline — this one is audio-only, front to back.",
+      "tags": ["audio", "music", "production", "creative"],
+      "office": {
+        "name": "Audio House",
+        "accent": "moss",
+        "studios": [
+          {
+            "name": "Audio Studio",
+            "departments": [
+              {
+                "name": "Audio",
+                "crews": [
+                  {
+                    "name": "Production crew",
+                    "agents": [
+                      { "profileId": "sound-engineer", "count": 1 },
+                      { "profileId": "music-producer", "count": 1 }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

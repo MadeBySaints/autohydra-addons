@@ -1,0 +1,81 @@
+{
+  "id": "engineering",
+  "name": "Engineering",
+  "icon": "🛠",
+  "blurb": "Platform, API, QA and release-focused office setups.",
+  "prefabs": [
+    {
+      "id": "api-platform-team",
+      "name": "API Platform Team",
+      "category": "Engineering",
+      "summary": "A small platform team: design the API, review the code, keep it deployed.",
+      "doc": "For a team building and running an API that needs more than one engineer's worth of coverage: someone designing the surface, someone reviewing what lands, and someone keeping the deploy pipeline and infrastructure healthy. Applying this creates one studio with one department (Platform) and one crew holding an API designer, a code reviewer and a DevOps engineer. A good fit once a project has outgrown a single generalist agent but doesn't need separate departments yet.",
+      "tags": ["api", "engineering", "devops", "platform"],
+      "office": {
+        "name": "API Platform",
+        "accent": "cyan",
+        "studios": [
+          {
+            "name": "Platform Studio",
+            "departments": [
+              {
+                "name": "Platform",
+                "crews": [
+                  {
+                    "name": "Build crew",
+                    "agents": [
+                      { "profileId": "api-designer", "count": 1 },
+                      { "profileId": "code-reviewer", "count": 1 },
+                      { "profileId": "devops-engineer", "count": 1 }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "qa-release-office",
+      "name": "QA & Release Office",
+      "category": "Engineering",
+      "summary": "A testing-and-shipping office: one crew to test the build, one to manage the release itself.",
+      "doc": "For a project where development already happens elsewhere, but testing and releasing need their own dedicated coverage: someone running QA passes on the build, and someone owning the release itself — notes, versioning, the actual ship. Applying this creates one studio with two departments, QA (a crew with a QA tester) and Release (a crew with a release manager). Pairs well alongside any of the other engineering-flavored prefabs rather than replacing them.",
+      "tags": ["qa", "testing", "release", "engineering"],
+      "office": {
+        "name": "QA & Release",
+        "accent": "ember",
+        "studios": [
+          {
+            "name": "Release Studio",
+            "departments": [
+              {
+                "name": "QA",
+                "crews": [
+                  {
+                    "name": "Test crew",
+                    "agents": [
+                      { "profileId": "qa-tester", "count": 1 }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Release",
+                "crews": [
+                  {
+                    "name": "Ship crew",
+                    "agents": [
+                      { "profileId": "release-manager", "count": 1 }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

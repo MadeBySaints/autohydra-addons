@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "updated": "2026-12-13",
+  "count": 4,
+  "categories": [
+    {
+      "id": "general",
+      "name": "General",
+      "icon": "🏢",
+      "blurb": "Whole office templates AutoHydra can apply to build a studio structure.",
+      "file": "categories/general.json",
+      "count": 0
+    },
+    {
+      "id": "operations-admin",
+      "name": "Operations & Admin",
+      "icon": "🗂",
+      "blurb": "Front-office, scheduling and day-to-day admin coverage.",
+      "file": "categories/operations-admin.json",
+      "count": 1
+    },
+    {
+      "id": "creative-media",
+      "name": "Creative & Media",
+      "icon": "🎨",
+      "blurb": "Audio, video and other creative production setups.",
+      "file": "categories/creative-media.json",
+      "count": 1
+    },
+    {
+      "id": "engineering",
+      "name": "Engineering",
+      "icon": "🛠",
+      "blurb": "Platform, API, QA and release-focused office setups.",
+      "file": "categories/engineering.json",
+      "count": 2
+    }
+  ]
+}
