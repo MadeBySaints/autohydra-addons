@@ -1,0 +1,36 @@
+{
+  "id": "engineering",
+  "name": "Engineering",
+  "icon": "🛠️",
+  "blurb": "Bundles for one careful edit, and for a database answer.",
+  "skills": [
+    {
+      "id": "careful-editor",
+      "name": "Careful editor",
+      "category": "Engineering",
+      "blurb": "Edits an existing file in place and proves the change with a diff.",
+      "summary": "One careful edit to a file that already exists: read it, replace the exact text, compare the result line by line and write the plan. Cannot create a file or run a shell command.",
+      "tools": [
+        "read_file",
+        "replace_in_file",
+        "diff_file",
+        "write_plan"
+      ],
+      "tags": ["editing", "diff", "review"]
+    },
+    {
+      "id": "sql-analyst",
+      "name": "SQL analyst",
+      "category": "Engineering",
+      "blurb": "Runs one read-only query, plans it and delivers a report.",
+      "summary": "Answers a database question with a single read-only statement, writes the plan and a dated note, and hands the report to the OUTBOX. No shell, no file writes, no second statement.",
+      "tools": [
+        "sql",
+        "write_plan",
+        "deliver",
+        "note"
+      ],
+      "tags": ["database", "report", "read-only"]
+    }
+  ]
+}

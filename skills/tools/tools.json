@@ -1,0 +1,332 @@
+{
+  "schema": 1,
+  "generated": "2026-12-13",
+  "note": "Snapshot of the tool names AutoHydra can offer, taken from the app itself (custom-skills.mjs toolCatalog). Regenerate it when the app adds or removes a tool.",
+  "builtins": [
+    {
+      "id": "vm",
+      "name": "Desktop VM",
+      "tools": [
+        "vm_status",
+        "vm_shell",
+        "vm_screenshot",
+        "screenshot",
+        "open_url",
+        "click",
+        "type_text",
+        "key",
+        "wait"
+      ]
+    },
+    {
+      "id": "terminal",
+      "name": "Terminal",
+      "tools": [
+        "shell"
+      ]
+    },
+    {
+      "id": "web",
+      "name": "Web",
+      "tools": [
+        "fetch_url"
+      ]
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "tools": [
+        "git"
+      ]
+    },
+    {
+      "id": "notify",
+      "name": "Notify",
+      "tools": [
+        "notify"
+      ]
+    },
+    {
+      "id": "schedule",
+      "name": "Schedule",
+      "tools": [
+        "schedule_task"
+      ]
+    },
+    {
+      "id": "vision",
+      "name": "Vision",
+      "tools": [
+        "look"
+      ]
+    },
+    {
+      "id": "database",
+      "name": "Database",
+      "tools": [
+        "sql"
+      ]
+    },
+    {
+      "id": "files",
+      "name": "Files",
+      "tools": [
+        "list_files",
+        "read_file",
+        "write_file",
+        "replace_in_file"
+      ]
+    },
+    {
+      "id": "ask",
+      "name": "Ask the user",
+      "tools": [
+        "ask_user"
+      ]
+    },
+    {
+      "id": "memory",
+      "name": "Memory",
+      "tools": [
+        "remember"
+      ]
+    },
+    {
+      "id": "deliver",
+      "name": "Outbox",
+      "tools": [
+        "deliver"
+      ]
+    },
+    {
+      "id": "runs",
+      "name": "Runs",
+      "tools": [
+        "read_run"
+      ]
+    },
+    {
+      "id": "tasks",
+      "name": "Task cards",
+      "tools": [
+        "read_tasks"
+      ]
+    },
+    {
+      "id": "studio",
+      "name": "Studio log",
+      "tools": [
+        "read_studio_log"
+      ]
+    },
+    {
+      "id": "plan",
+      "name": "Plan",
+      "tools": [
+        "write_plan"
+      ]
+    },
+    {
+      "id": "notes",
+      "name": "Notes",
+      "tools": [
+        "note"
+      ]
+    },
+    {
+      "id": "budget",
+      "name": "Budget",
+      "tools": [
+        "budget"
+      ]
+    },
+    {
+      "id": "diff",
+      "name": "Diff",
+      "tools": [
+        "diff_file"
+      ]
+    },
+    {
+      "id": "scripts",
+      "name": "Scripts",
+      "tools": [
+        "list_scripts",
+        "run_script",
+        "write_script"
+      ]
+    },
+    {
+      "id": "connectors",
+      "name": "Connections",
+      "tools": []
+    }
+  ],
+  "tools": [
+    {
+      "name": "shell",
+      "station": "terminal",
+      "description": "Run a shell command. Workspace runs are sandboxed to the workspace; machine runs execute on the host and require user approval; legacy VM runs execute inside the desktop VM."
+    },
+    {
+      "name": "list_files",
+      "station": "files",
+      "description": "List a workspace directory (/workspace or /context/<name>), or an absolute host directory in machine scope."
+    },
+    {
+      "name": "read_file",
+      "station": "files",
+      "description": "Read a UTF-8 text file. Paths use /workspace/... or /context/<name>/...; machine scope also accepts absolute paths."
+    },
+    {
+      "name": "write_file",
+      "station": "files",
+      "description": "Create or overwrite a file. Only /workspace/... is writable; context directories are read-only. Machine scope may write absolute host paths after approval."
+    },
+    {
+      "name": "replace_in_file",
+      "station": "files",
+      "description": "Replace an exact string in a workspace file (or an approved absolute host file in machine scope)."
+    },
+    {
+      "name": "vm_status",
+      "station": "vm",
+      "description": "Is the desktop VM up, and is the container running?"
+    },
+    {
+      "name": "vm_shell",
+      "station": "vm",
+      "description": "Run a shell command inside the Linux desktop VM (never on the host)."
+    },
+    {
+      "name": "vm_screenshot",
+      "station": "vm",
+      "description": "Capture the VM screen into the run log (for the human watching)."
+    },
+    {
+      "name": "fetch_url",
+      "station": "web",
+      "description": "Fetch an http(s) URL and return its readable text (HTML is reduced to text)."
+    },
+    {
+      "name": "git",
+      "station": "git",
+      "description": "Run git in the workspace repository: status, diff, log, show, add, commit, checkout. Writes need approval."
+    },
+    {
+      "name": "notify",
+      "station": "notify",
+      "description": "Send the owner a short note on Telegram (their paired chat only)."
+    },
+    {
+      "name": "schedule_task",
+      "station": "schedule",
+      "description": "Leave a task card for this same agent. Without everyMinutes it is a card the owner runs by hand; with it, the card repeats on the scheduler (15-1440)."
+    },
+    {
+      "name": "open_url",
+      "station": "vm",
+      "description": "Open a URL in the VM Chromium browser."
+    },
+    {
+      "name": "click",
+      "station": "vm",
+      "description": "Move the VM mouse to (x, y) and click."
+    },
+    {
+      "name": "type_text",
+      "station": "vm",
+      "description": "Type text into the focused VM window with real key events."
+    },
+    {
+      "name": "key",
+      "station": "vm",
+      "description": "Press a key or chord in the VM, e.g. \"Return\", \"ctrl+l\", \"alt+F4\"."
+    },
+    {
+      "name": "screenshot",
+      "station": "vm",
+      "description": "Capture the VM screen into the run log (for the human watching)."
+    },
+    {
+      "name": "wait",
+      "station": "vm",
+      "description": "Pause for a few seconds, e.g. while an app starts."
+    },
+    {
+      "name": "ask_user",
+      "station": "ask",
+      "description": "Ask the user one concrete question when you are genuinely blocked on a decision only they can make. Give 2-5 short options. The run pauses until they answer; if they do not answer in time you get a failure and must continue without it."
+    },
+    {
+      "name": "remember",
+      "station": "memory",
+      "description": "Append one short note to this agent's memory, which it sees at the start of every run. Use it for durable facts about the user, the project or how the agent should work, not for task logs."
+    },
+    {
+      "name": "deliver",
+      "station": "deliver",
+      "description": "Copy a finished file into this run's OUTBOX so the user can open or download it from the run. Use a /workspace/... path, or an absolute path in machine scope. Large binaries are refused."
+    },
+    {
+      "name": "look",
+      "station": "vision",
+      "description": "Have a model that can see read one image: a file you can read, an http(s) picture, or \"vm\" for the desktop screen right now. Returns a description."
+    },
+    {
+      "name": "sql",
+      "station": "database",
+      "description": "Run one read-only statement against the Postgres database saved in Skills. SELECT, WITH, SHOW, EXPLAIN, TABLE or VALUES; never writes."
+    },
+    {
+      "name": "read_run",
+      "station": "runs",
+      "description": "Read a run of this agent: its goal, status, its steps and any error. Read-only."
+    },
+    {
+      "name": "read_tasks",
+      "station": "tasks",
+      "description": "List the task cards in this workspace: name, goal, agent, cadence, step budget and when each last ran. Read-only."
+    },
+    {
+      "name": "read_studio_log",
+      "station": "studio",
+      "description": "Read the permanent run log of a studio: task, agent, status, steps, error and when each run ended. Read-only, and it keeps every run, not just the last 50."
+    },
+    {
+      "name": "write_plan",
+      "station": "plan",
+      "description": "Write the plan for this run as a short ordered list of steps, before doing the work. The owner sees it on the run."
+    },
+    {
+      "name": "note",
+      "station": "notes",
+      "description": "Append one dated line to the workspace notepad (/workspace/notes.md) so the next run reads it."
+    },
+    {
+      "name": "budget",
+      "station": "budget",
+      "description": "Read its own token budget: this run so far, today’s spend, the daily cap and the steps left."
+    },
+    {
+      "name": "diff_file",
+      "station": "diff",
+      "description": "Compare two workspace files line by line, to check an edit against a copy saved before it."
+    },
+    {
+      "name": "list_scripts",
+      "station": "scripts",
+      "description": "List the scripts the owner has enabled for this environment: each one’s id, name, doc and which scopes it allows. Read-only."
+    },
+    {
+      "name": "run_script",
+      "station": "scripts",
+      "description": "Run one enabled script by id, in this run’s own scope. Read its `doc` (from list_scripts) first for what it does and what `args` it expects."
+    },
+    {
+      "name": "write_script",
+      "station": "scripts",
+      "description": "Draft a new script for the owner to review — use this when a repeated, mechanical task in this run (or past runs) is worth automating so future runs can do it without spending an agent’s own tokens. The draft is always saved switched OFF: it can never be made runnable from here, only a human can enable it, from the Scripts screen, after reviewing the code."
+    }
+  ]
+}
